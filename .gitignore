@@ -1,2 +1,3 @@
 tests/test_sun
 *.o
+tests/test_app
