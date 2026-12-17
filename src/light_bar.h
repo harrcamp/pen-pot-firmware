@@ -27,4 +27,12 @@ void gauge_frame(uint8_t ink_pct, uint8_t level, rgb_t frame[LIGHT_BAR_LEDS]);
 /* Minutes until the next glow starts, so the device can sleep with one RTC alarm. */
 float minutes_to_next_glow(const sun_times_t *today, const sun_times_t *tomorrow, float now_utc_min);
 
+/* Approvals. While the orange button is held, the bar fills from the bottom in warm white;
+ * it turns green when the hold completes (approved). A deny flashes it soft red once. */
+void hold_frame(float progress, rgb_t frame[LIGHT_BAR_LEDS]);
+void verdict_frame(int approved, rgb_t frame[LIGHT_BAR_LEDS]);
+/* A new request arrived: one soft amber breath, so a glance tells you something is waiting. */
+void request_frame(float t01, rgb_t frame[LIGHT_BAR_LEDS]);
+#define APPROVAL_LEVEL 40   /* brighter than the glow: it only runs for a second or two */
+
 #endif

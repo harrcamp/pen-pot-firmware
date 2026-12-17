@@ -1,0 +1,12 @@
+{
+  "name": "pen-pot",
+  "description": "The Pen Pot's Claude Code bridge",
+  "owner": { "name": "The Pen Pot authors" },
+  "plugins": [
+    {
+      "name": "pen-pot",
+      "source": "./bridge/claude-code",
+      "description": "Approve Claude Code permission requests from the buttons on your Pen Pot"
+    }
+  ]
+}

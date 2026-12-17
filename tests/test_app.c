@@ -4,6 +4,7 @@
 #include <string.h>
 #include "../src/app.h"
 #include "../src/sun.h"
+#include "../src/ui.h"
 
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { fails++; printf("FAIL: " __VA_ARGS__); printf("\n"); } } while (0)
@@ -14,12 +15,27 @@ static float clock_min;                                      /* minutes after 00
 static wake_t script[16]; static int script_len, script_pos;
 static float last_alarm; static int bar_lit, bar_frames, bumps, epd_clears;
 
+static uint32_t ms_now, both_from, both_until;                /* both buttons held during [from, until) */
 wake_t hal_sleep_until_event(void) {
     wake_t ev = script_pos < script_len ? script[script_pos++] : WAKE_RTC_ALARM;
-    if (ev == WAKE_RTC_ALARM) clock_min += last_alarm;       /* time passes until the alarm */
+    if (ev == WAKE_RTC_ALARM) { clock_min += last_alarm; ms_now += (uint32_t)(last_alarm * 60000.0f); }
+    if (ev == WAKE_BUTTON) { both_from = ms_now; both_until = ms_now + 1500; }   /* a 1.5 s two-button hold */
     return ev;
 }
-bool hal_button_held(int which, uint32_t ms) { (void)which; (void)ms; return false; }
+uint32_t hal_millis(void) { return ms_now; }
+bool hal_button_down(int which) { (void)which; return ms_now >= both_from && ms_now < both_until; }
+void hal_ble_advertise(uint32_t ms) { (void)ms; }
+bool hal_ble_receive(uint8_t *b, size_t *l, int *c) { (void)b; (void)l; (void)c; return false; }
+void hal_ble_notify(const uint8_t *b, size_t l) { (void)b; (void)l; }
+bool hal_ble_connected(void) { return false; }
+bool hal_store_load(uint8_t k, uint8_t *b, size_t l) { (void)k; (void)b; (void)l; return false; }
+void hal_store_save(uint8_t k, const uint8_t *b, size_t l) { (void)k; (void)b; (void)l; }
+void hal_random(uint8_t *b, size_t l) { for (size_t i = 0; i < l; i++) b[i] = (uint8_t)(i * 37 + 11); }
+void ui_show_approval(const approval_t *a, int i, int n, bool c) { (void)a; (void)i; (void)n; (void)c; }
+void ui_show_verdict(verdict_t v) { (void)v; }
+void ui_show_hint(const char *t) { (void)t; }
+void ui_show_pairing_code(const char *c) { (void)c; }
+void ui_show_paired(bool ok) { (void)ok; }
 void hal_loadcells_read(int32_t out[4]) { memset(out, 0, 4 * sizeof out[0]); }
 void hal_epd_show(const uint8_t *f, bool partial) { (void)f; (void)partial; }
 void hal_epd_clear(void) { epd_clears++; }
@@ -30,7 +46,7 @@ void hal_light_bar(const rgb_t f[LIGHT_BAR_LEDS]) {
 bool hal_rtc_now(int *y, int *mo, int *d, float *m) { *y = 2026; *mo = 12; *d = 16; *m = clock_min; return true; }
 void hal_rtc_alarm_in(float minutes) { last_alarm = minutes; }
 bool hal_location(double *lat, double *lon) { *lat = LAT; *lon = LON; return true; }
-void hal_delay_ms(uint32_t ms) { (void)ms; }
+void hal_delay_ms(uint32_t ms) { ms_now += ms; }
 
 void pens_on_bump(bool display_on) { (void)display_on; bumps++; }
 void pens_register_new(bool display_on) { (void)display_on; }
@@ -65,11 +81,12 @@ int main(void) {
     app_schedule_next_glow();
     CHECK(last_alarm > 60, "after sunrise, the next alarm is for the sunset glow (%.0f min)", last_alarm);
 
-    /* 4. The display button during a glow is handled too. */
-    wake_t s4[] = { WAKE_BUTTON_DISPLAY };
+    app_init();
+    /* 4. Both buttons held (display on/off) during a glow are handled too. */
+    wake_t s4[] = { WAKE_BUTTON };
     reset(sun.sunset_utc_min - 10, s4, 1);
     app_handle(WAKE_RTC_ALARM);
-    CHECK(epd_clears == 1, "display button during the glow turned the screen off");
+    CHECK(epd_clears == 1, "both buttons during the glow turned the screen off (%d)", epd_clears);
 
     printf(fails ? "app: %d FAILED\n" : "app: all tests passed\n", fails);
     return fails != 0;

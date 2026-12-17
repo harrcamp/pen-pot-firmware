@@ -1,3 +1,6 @@
 tests/test_sun
 *.o
 tests/test_app
+tools/cup_sim
+tests/test_approvals
+__pycache__/

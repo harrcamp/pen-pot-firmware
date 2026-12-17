@@ -1,0 +1,8 @@
+{
+  "name": "pen-pot",
+  "version": "0.2.0",
+  "description": "Approve Claude Code's permission requests from the buttons on your Pen Pot. Silver scrolls, hold orange to approve, double-tap orange to deny. No answer means you're asked on screen as usual.",
+  "author": { "name": "The Pen Pot authors" },
+  "license": "MIT",
+  "keywords": ["hardware", "bluetooth", "permissions", "approvals"]
+}

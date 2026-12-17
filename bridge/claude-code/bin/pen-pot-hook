@@ -1,0 +1,33 @@
+#!/bin/sh
+# Pen Pot bridge launcher. Usage: pen-pot-hook [hook | pair [--data DIR] CODE...]
+# The hook says nothing (no answer) unless the paired cup answers. The first run quietly builds a
+# private Python environment with the Bluetooth library (bleak) in the plugin's data folder.
+# SPDX-License-Identifier: MIT
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+MODE="${1:-hook}"; [ $# -gt 0 ] && shift
+if [ "$1" = --data ]; then CLAUDE_PLUGIN_DATA="$2"; export CLAUDE_PLUGIN_DATA; shift 2; fi
+DATA="${CLAUDE_PLUGIN_DATA:-$HOME/.pen-pot}"
+PY="$DATA/venv/bin/python3"
+SCRIPT="$DIR/pen_pot_hook.py"; [ "$MODE" = pair ] && SCRIPT="$DIR/pen_pot_pair.py"
+install() {
+  if command -v uv >/dev/null 2>&1; then
+    uv venv -q "$DATA/venv.tmp" && uv pip install -q --python "$DATA/venv.tmp/bin/python3" 'bleak>=0.22'
+  else
+    python3 -m venv "$DATA/venv.tmp" && "$DATA/venv.tmp/bin/pip" -q install 'bleak>=0.22'
+  fi && mv "$DATA/venv.tmp" "$DATA/venv"
+  rm -rf "$DATA/venv.tmp"
+}
+if [ -n "$PENPOT_SIM" ]; then exec python3 "$SCRIPT" "$@"; fi
+if [ ! -x "$PY" ]; then
+  command -v python3 >/dev/null 2>&1 || { [ "$MODE" = pair ] && echo "Pen Pot needs Python 3.9 or later."; cat >/dev/null; exit 0; }
+  mkdir -p "$DATA"
+  if [ "$MODE" = pair ]; then
+    echo "First run: installing the Bluetooth library (about a minute)..."
+    mkdir "$DATA/.installing" 2>/dev/null; install; rm -rf "$DATA/.installing"
+  else
+    # Not paired yet anyway; set up in the background and give no answer this time.
+    mkdir "$DATA/.installing" 2>/dev/null && ( install; rm -rf "$DATA/.installing" ) >/dev/null 2>&1 &
+    cat >/dev/null; exit 0
+  fi
+fi
+exec "$PY" "$SCRIPT" "$@"

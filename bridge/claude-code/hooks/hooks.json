@@ -1,0 +1,17 @@
+{
+  "description": "Pen Pot: approve Claude Code permission requests from the buttons on your pen cup. No answer from the cup means Claude Code asks on screen as usual.",
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/pen-pot-hook"],
+            "timeout": 70
+          }
+        ]
+      }
+    ]
+  }
+}

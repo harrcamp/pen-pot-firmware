@@ -3,6 +3,7 @@
 #include "app.h"
 
 int main(void) {
+    app_init();
     for (;;) {
         app_schedule_next_glow();
         app_handle(hal_sleep_until_event());

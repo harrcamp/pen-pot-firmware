@@ -60,3 +60,31 @@ float minutes_to_next_glow(const sun_times_t *today, const sun_times_t *tomorrow
         if (starts[i] > now && (best < 0 || starts[i] < best)) best = starts[i];
     return best < 0 ? -1 : best - now;
 }
+
+void hold_frame(float p, rgb_t f[LIGHT_BAR_LEDS]) {
+    if (p < 0) p = 0;
+    if (p > 1) p = 1;
+    float lit = p * LIGHT_BAR_LEDS;
+    for (int i = 0; i < LIGHT_BAR_LEDS; i++) {
+        float k = lit - (float)i;                 /* 1 = fully lit, 0..1 = the LED being filled */
+        if (k < 0) k = 0;
+        if (k > 1) k = 1;
+        uint8_t v = (uint8_t)(APPROVAL_LEVEL * k + 0.5f);
+        f[i].r = v; f[i].g = (uint8_t)(v * 0.85f); f[i].b = (uint8_t)(v * 0.6f);
+    }
+}
+
+void verdict_frame(int approved, rgb_t f[LIGHT_BAR_LEDS]) {
+    for (int i = 0; i < LIGHT_BAR_LEDS; i++) {
+        if (approved) { f[i].r = APPROVAL_LEVEL / 5; f[i].g = APPROVAL_LEVEL; f[i].b = APPROVAL_LEVEL / 3; }
+        else          { f[i].r = APPROVAL_LEVEL; f[i].g = APPROVAL_LEVEL / 6; f[i].b = APPROVAL_LEVEL / 8; }
+    }
+}
+
+void request_frame(float t, rgb_t f[LIGHT_BAR_LEDS]) {
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    float b = t < 0.5f ? t * 2 : (1 - t) * 2;     /* up and back down */
+    uint8_t v = (uint8_t)(APPROVAL_LEVEL * b * b + 0.5f);
+    for (int i = 0; i < LIGHT_BAR_LEDS; i++) { f[i].r = v; f[i].g = (uint8_t)(v * 0.55f); f[i].b = 0; }
+}

@@ -4,7 +4,11 @@
 #define PENPOT_APP_H
 #include "hal.h"
 
-/* Set the RTC alarm for the next glow (or for right now, if a glow should be running). */
+/* Load the button map and the paired computer's key, start Bluetooth advertising. */
+void app_init(void);
+
+/* Set the RTC alarm for whichever comes first: the next glow (or right now, if a glow should be
+ * running), or the deadline of a waiting approval. */
 void app_schedule_next_glow(void);
 
 /* Handle one wake-up. If a pen or button interrupts a glow, that event is handled too, never dropped. */
