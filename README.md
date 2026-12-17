@@ -17,6 +17,7 @@ Open-source firmware for the Pen Pot, a solar-powered pen holder that weighs eac
 | `src/sun.c` | Sunrise and sunset from date, latitude and longitude |
 | `src/light_bar.c` | Glow timing and colours, and the ink gauge |
 | `src/main.c` | Sleep, wake, do one job, sleep |
+| `src/app.c` | What each wake-up does; a pen or button during a glow is handled, then the glow resumes |
 | `src/hal.h` | Everything board-specific; port the firmware by implementing this |
 | `src/pens.h` | Pen tracking (next to write, against the bench prototype) |
 | `tests/` | Host tests, run with `make test` |
@@ -28,7 +29,7 @@ Open-source firmware for the Pen Pot, a solar-powered pen holder that weighs eac
 make test
 ```
 
-Checks sunrise and sunset against `astral` for six cities on five dates (within 2 minutes), polar night, the glow window, the glow's daily energy, the ink gauge and the next-glow alarm.
+Checks sunrise and sunset against `astral` for six cities on five dates (within 2 minutes), polar night, the glow window, the glow's daily energy, the ink gauge and the next-glow alarm. `tests/test_app.c` runs the wake-up handling against a fake board, including a pen dropped in mid-glow.
 
 ## Status
 
