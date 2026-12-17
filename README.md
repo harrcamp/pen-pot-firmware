@@ -6,7 +6,14 @@ Open-source firmware for the Pen Pot, a solar-powered pen holder that weighs eac
 
 - **Sleeps almost all the time.** A motion sensor wakes it when a pen goes in or out. It weighs for about a second, updates the e-ink screen and goes back to sleep.
 - **Screen.** After a pen moves: slot, ink left and writing left. Otherwise: a nine-slot overview.
-- **Buttons.** Silver cycles through the slots (hold for 2 s to register a new, full pen). Orange turns the display on and off.
+- **Buttons, fully programmable.** Out of the box, silver scrolls and orange confirms:
+  - silver tap: next (waiting approvals first, then pen slots); double-tap: previous; hold: register a new, full pen
+  - orange hold for 1 s: **approve** (the light bar fills while you hold); double-tap: **deny**
+  - both held: display on or off; both held for 5 s: pair with a computer
+  Remap any of it over Bluetooth (`docs/PROTOCOL.md`). One rule can't be remapped: approve only ever works on a hold, so a bump can't approve anything.
+- **Approvals from your AI agents.** Claude Code (and anything else that speaks the protocol) can put a permission request on the cup: "Claude wants to run: git push origin main". Scroll with silver, hold orange to approve. If nobody answers in time, the cup says nothing and Claude Code asks on screen as usual. No answer is the default, never a deny.
+  - **You only approve what you've seen.** A long command is split into pages, and approve stays locked until every page has been on screen. Anything too long to show in full can't be approved on the cup at all.
+  - **Only your cup can answer.** Pairing uses a code typed from the cup's screen, and every message is signed. A device pretending to be a Pen Pot can't approve anything.
 - **Light bar.** After a pen moves, it fills to that pen's ink level, red at the bottom to green at the top. For the 30 minutes before sunrise and before sunset, it glows: rose to gold before sunrise, gold to deep orange before sunset, climbing the bar and brightening slowly until the moment itself. The glow is deliberately dim, about 0.5 mWh a day, so it fits the solar budget.
 - **Sunrise and sunset** are calculated on the device from the date and location with the NOAA solar equations (`src/sun.c`). No internet needed. The clock and location are set once from the phone app; until then, the glow stays off.
 
@@ -18,6 +25,14 @@ Open-source firmware for the Pen Pot, a solar-powered pen holder that weighs eac
 | `src/light_bar.c` | Glow timing and colours, and the ink gauge |
 | `src/main.c` | Sleep, wake, do one job, sleep |
 | `src/app.c` | What each wake-up does; a pen or button during a glow is handled, then the glow resumes |
+| `src/buttons.c` | Tap, double-tap, hold and both-held, from raw presses |
+| `src/actions.c` | The programmable button map, and its safety rule |
+| `src/approvals.c` | The approval queue, paging long commands, and the approve lock |
+| `src/link.c`, `src/sha256.c` | Pairing and message signing (HMAC-SHA256) |
+| `src/ui.h` | Screen layouts (approval screens: `docs/approval-screens.png`) |
+| `bridge/claude-code/` | The Claude Code plugin that talks to the cup. No app |
+| `tools/cup_sim.c` | A simulated cup (the real button and queue code) for testing the bridge |
+| `docs/PROTOCOL.md` | The Bluetooth service, frames and button map |
 | `src/hal.h` | Everything board-specific; port the firmware by implementing this |
 | `src/pens.h` | Pen tracking (next to write, against the bench prototype) |
 | `tests/` | Host tests, run with `make test` |
@@ -29,11 +44,34 @@ Open-source firmware for the Pen Pot, a solar-powered pen holder that weighs eac
 make test
 ```
 
-Checks sunrise and sunset against `astral` for six cities on five dates (within 2 minutes), polar night, the glow window, the glow's daily energy, the ink gauge and the next-glow alarm. `tests/test_app.c` runs the wake-up handling against a fake board, including a pen dropped in mid-glow.
+Checks sunrise and sunset against `astral` for six cities on five dates (within 2 minutes), polar night, the glow window, the glow's daily energy, the ink gauge and the next-glow alarm. `tests/test_app.c` runs the wake-up handling against a fake board, including a pen dropped in mid-glow and both buttons pressed mid-glow. Then the buttons, button map, approval queue, paging and pairing (94 checks), and the Claude Code bridge end to end against the simulated cup (26 checks): pairing with a right and a wrong code, approve, deny, a stray tap, letting go early, timing out, a long command that must be scrolled before it can be approved, one too long to approve at all, and a fake cup that tries to approve without the key.
+
+## Approve Claude Code from your desk
+
+In Claude Code:
+
+```
+/plugin install pen-pot --marketplace harrcamp/pen-pot-firmware
+```
+
+Then pair once: on the cup, hold both buttons for 5 seconds until a code appears, and type
+
+```
+/pen-pot:pair K7QM 2XRP 9DHT
+```
+
+(with your code). Your computer asks once to allow Bluetooth. That's the whole setup. There is no app and nothing running in the background:
+
+- The plugin adds one hook. It runs only when Claude Code is about to ask you for permission.
+- It looks for your cup for up to 4 seconds. Not nearby? It steps aside and you're asked on screen.
+- If the cup is there, the request appears on it. Hold orange to approve, double-tap to deny, or ignore it and answer on screen.
+- The first run installs a small Bluetooth library (`bleak`) into the plugin's own folder. Needs Python 3.9 or later, which macOS includes with the developer tools.
+
+Change how long it waits with `PENPOT_TIMEOUT` (seconds, default 45).
 
 ## Status
 
-Early. The sunrise maths, light bar and main loop are written and tested on a computer. The hardware layer and pen tracking come next, once the board and microcontroller are chosen.
+Early. The sunrise maths, light bar, buttons, approvals and main loop are written and tested on a computer, and the Claude Code bridge, pairing and signing are tested against a simulated cup. Not yet tested: real Bluetooth hardware, and a live Claude Code session. The hardware layer, screens and pen tracking come next, once the board and microcontroller are chosen.
 
 ## Contributing
 
