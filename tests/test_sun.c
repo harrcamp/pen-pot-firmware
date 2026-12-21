@@ -52,8 +52,6 @@ int main(void) {
         }
     printf("glow energy: %.2f mWh per day\n", mwh);
     CHECK(mwh <= 0.6, "glow energy %.2f mWh/day over the 0.6 mWh budget", mwh);
-    gauge_frame(38, 255, f);
-    CHECK(f[0].r > 0 && f[3].r + f[3].g > 0 && f[4].r + f[4].g + f[4].b == 0, "gauge lights the bottom 38%%");
     float wait = minutes_to_next_glow(&chi, &chi, chi.sunrise_utc_min);
     CHECK(fabsf(wait - (chi.sunset_utc_min - 30 - chi.sunrise_utc_min)) < 0.01f, "next glow is sunset");
 

@@ -10,13 +10,12 @@
 
 typedef enum {
     ACT_NONE = 0,
-    ACT_NEXT,            /* next pending approval, or next pen slot when nothing is waiting */
+    ACT_NEXT,            /* next waiting approval */
     ACT_PREV,
     ACT_APPROVE,         /* only acts on a pending approval */
     ACT_DENY,            /* only acts on a pending approval */
     ACT_DISPLAY_TOGGLE,
-    ACT_REGISTER_PEN,    /* "this pen is new and full" */
-    ACT_SHOW_OVERVIEW,
+    ACT_HOME,            /* back to the home screen */
     ACT_COUNT,
     ACT_PAIR = 100       /* both buttons for 5 s; never in the map */
 } action_t;

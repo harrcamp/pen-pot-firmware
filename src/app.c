@@ -2,7 +2,6 @@
 #include "app.h"
 #include "sun.h"
 #include "light_bar.h"
-#include "pens.h"
 #include "buttons.h"
 #include "actions.h"
 #include "approvals.h"
@@ -33,7 +32,7 @@ static float minutes_to_glow(void) {
     sun_times_t today = sun_times(y, mo, d, lat, lon), tomorrow = sun_times(y, mo, d + 1, lat, lon);
     /* sun_times normalises d + 1 through the Julian day, so month ends are fine */
     float p;
-    if (glow_phase(&today, now, &p) != GLOW_NONE) return GLOW_STEP_MIN;   /* a pen or button cut a glow short */
+    if (glow_phase(&today, now, &p) != GLOW_NONE) return GLOW_STEP_MIN;   /* a button or request cut a glow short */
     return minutes_to_next_glow(&today, &tomorrow, now);
 }
 
@@ -62,7 +61,7 @@ static wake_t run_glow(void) {
         hal_light_bar(frame);
         hal_rtc_alarm_in(GLOW_STEP_MIN);
         ev = hal_sleep_until_event();
-        if (ev != WAKE_RTC_ALARM) break;              /* hand the pen or button back to app_handle */
+        if (ev != WAKE_RTC_ALARM) break;              /* hand the button or request back to app_handle */
         hal_rtc_now(&y, &mo, &d, &now);
     }
     rgb_t off[LIGHT_BAR_LEDS] = {{0}};
@@ -78,7 +77,7 @@ static void show_queue(void) {
     const approval_t *a = approvals_current(&queue);
     if (link_pairing(&lnk, hal_millis())) ui_show_pairing_code(lnk.code);
     else if (a) ui_show_approval(a, queue.current, queue.count, approvals_can_approve(&queue));
-    else if (display_on) pens_show_overview();
+    else if (display_on) ui_show_home(queue.count, lnk.has_key);
     else hal_epd_clear();
 }
 
@@ -110,13 +109,12 @@ static void answer(verdict_t v) {
 static void do_action(action_t act) {
     bool pending = approvals_current(&queue) != NULL;
     switch (act) {
-    case ACT_NEXT:  if (pending) { approvals_next(&queue); show_queue(); } else pens_show_next_slot(display_on); break;
-    case ACT_PREV:  if (pending) { approvals_prev(&queue); show_queue(); } else pens_show_next_slot(display_on); break;
+    case ACT_NEXT:  if (pending) { approvals_next(&queue); show_queue(); } break;
+    case ACT_PREV:  if (pending) { approvals_prev(&queue); show_queue(); } break;
     case ACT_APPROVE: if (pending) answer(VERDICT_APPROVE); break;   /* nothing waiting: do nothing */
     case ACT_DENY:    if (pending) answer(VERDICT_DENY); break;
     case ACT_DISPLAY_TOGGLE: display_on = !display_on; show_queue(); break;
-    case ACT_REGISTER_PEN: pens_register_new(display_on); break;
-    case ACT_SHOW_OVERVIEW: pens_show_overview(); break;
+    case ACT_HOME: if (display_on) ui_show_home(queue.count, lnk.has_key); break;
     case ACT_PAIR: {
         uint8_t rnd[8];
         hal_random(rnd, sizeof rnd);
@@ -200,7 +198,6 @@ static void handle_ble(void) {
 void app_handle(wake_t ev) {
     for (;;) {
         switch (ev) {
-        case WAKE_BUMP:   pens_on_bump(display_on); return;       /* weigh, work out slot and pen, show it */
         case WAKE_BUTTON: handle_buttons(); return;
         case WAKE_BLE:    handle_ble(); return;
         case WAKE_RTC_ALARM:
@@ -208,7 +205,7 @@ void app_handle(wake_t ev) {
             if (lnk.pairing && !link_pairing(&lnk, hal_millis())) show_queue();
             ev = run_glow();
             if (ev == WAKE_RTC_ALARM) return;                       /* glow finished, nothing pending */
-            continue;                                                /* a pen or button cut in: handle it */
+            continue;                                                /* a button or request cut in: handle it */
         }
         return;
     }

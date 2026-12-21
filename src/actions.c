@@ -6,7 +6,7 @@ void action_map_defaults(action_map_t *m) {
     memset(m, ACT_NONE, sizeof *m);
     m->map[BTN_SILVER][GEST_TAP]        = ACT_NEXT;            /* scroll */
     m->map[BTN_SILVER][GEST_DOUBLE_TAP] = ACT_PREV;
-    m->map[BTN_SILVER][GEST_HOLD]       = ACT_REGISTER_PEN;
+    m->map[BTN_SILVER][GEST_HOLD]       = ACT_HOME;
     m->map[BTN_SILVER][GEST_BOTH_HOLD]  = ACT_DISPLAY_TOGGLE;  /* both buttons, held */
     m->map[BTN_ORANGE][GEST_HOLD]       = ACT_APPROVE;         /* yes: hold 1 s, never a tap */
     m->map[BTN_ORANGE][GEST_DOUBLE_TAP] = ACT_DENY;            /* no */

@@ -1,5 +1,5 @@
 {
-  "description": "Pen Pot: approve Claude Code permission requests from the buttons on your pen cup. No answer from the cup means Claude Code asks on screen as usual.",
+  "description": "Pen Pot: approve Claude Code permission requests from the buttons on your pencil cup. No answer from the cup means Claude Code asks on screen as usual.",
   "hooks": {
     "PermissionRequest": [
       {

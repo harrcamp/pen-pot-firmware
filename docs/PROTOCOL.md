@@ -9,7 +9,7 @@ Bluetooth: every message is signed with a key that only your computer and your c
 | REQUEST | `7e2a0002-…` | write with response: requests, cancels, pairing |
 | VERDICT | `7e2a0003-…` | notify: verdicts, pairing replies |
 | BUTTON_MAP | `7e2a0004-…` | write: a signed button map |
-| SETTINGS | `7e2a0005-…` | write: clock, location, pen models (v3) |
+| SETTINGS | `7e2a0005-…` | write: clock and location (v3) |
 
 The cup advertises, connectable, every 2 s. That is about 4 to 5 µA on average (estimated, not
 measured) and lets a computer reach it within a couple of seconds.
@@ -78,12 +78,11 @@ Nine bytes: a version byte (`01`), then the action for each gesture, silver row 
 
 ```
              tap   double-tap   hold   both-held
-silver   [   1        2          6        5      ]     next, previous, register pen, display on/off
+silver   [   1        2          6        5      ]     next, previous, home screen, display on/off
 orange   [   0        4          3       (unused) ]    none, deny, approve
 ```
 
-Actions: 0 none, 1 next, 2 previous, 3 approve, 4 deny, 5 display on/off, 6 register a new pen,
-7 show the overview. "Both held" fires when you let go after 1 to 5 seconds.
+Actions: 0 none, 1 next, 2 previous, 3 approve, 4 deny, 5 display on/off, 6 home screen. "Both held" fires when you let go after 1 to 5 seconds.
 
 Rules no map can break:
 - **Approve only works on a hold** (or both held). The cup rejects a map that puts approve on a

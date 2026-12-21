@@ -11,7 +11,7 @@ void app_init(void);
  * running), or the deadline of a waiting approval. */
 void app_schedule_next_glow(void);
 
-/* Handle one wake-up. If a pen or button interrupts a glow, that event is handled too, never dropped. */
+/* Handle one wake-up. If a button or a request interrupts a glow, that event is handled too, never dropped. */
 void app_handle(wake_t event);
 
 #endif

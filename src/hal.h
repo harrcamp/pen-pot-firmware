@@ -8,12 +8,11 @@
 #include <stdbool.h>
 #include "light_bar.h"
 
-typedef enum { WAKE_BUMP, WAKE_BUTTON, WAKE_RTC_ALARM, WAKE_BLE } wake_t;
+typedef enum { WAKE_BUTTON, WAKE_RTC_ALARM, WAKE_BLE } wake_t;
 
-wake_t   hal_sleep_until_event(void);               /* deep sleep; accelerometer, buttons, RTC or BLE wake it */
+wake_t   hal_sleep_until_event(void);               /* deep sleep; buttons, RTC or BLE wake it */
 uint32_t hal_millis(void);                          /* monotonic, wraps after ~49 days (code is wrap-safe) */
 bool     hal_button_down(int which);                /* 0 = silver, 1 = orange; debounced */
-void     hal_loadcells_read(int32_t out[4]);        /* powers the bridges, averages ~1 s, powers them off */
 void     hal_epd_show(const uint8_t *frame_128x296_2bpp, bool partial);
 void     hal_epd_clear(void);
 void     hal_light_bar(const rgb_t frame[LIGHT_BAR_LEDS]);   /* all zero powers the rail down */

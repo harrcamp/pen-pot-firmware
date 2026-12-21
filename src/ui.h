@@ -12,4 +12,6 @@ void ui_show_verdict(verdict_t v);                         /* brief "Approved" /
 void ui_show_hint(const char *text);                       /* e.g. "Scroll to the end first" */
 void ui_show_pairing_code(const char *code12);             /* "Type this on your computer: K7QM 2XRP 9DHT" */
 void ui_show_paired(bool ok);
+/* Home: "Nothing waiting" or "3 waiting", plus whether a computer is paired. */
+void ui_show_home(int waiting, bool paired);
 #endif

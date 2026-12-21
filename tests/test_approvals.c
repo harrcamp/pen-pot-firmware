@@ -99,7 +99,7 @@ static void test_map(void) {
     /* round trip, and a user remap: swap the buttons */
     CHECK(action_map_encode(&m, buf) == ACTION_MAP_BYTES);
     action_map_t m2; CHECK(action_map_decode(&m2, buf, sizeof buf) && memcmp(&m, &m2, sizeof m) == 0);
-    uint8_t swapped[ACTION_MAP_BYTES] = {1, ACT_NONE, ACT_DENY, ACT_APPROVE, ACT_DISPLAY_TOGGLE,  ACT_NEXT, ACT_PREV, ACT_REGISTER_PEN, ACT_NONE};
+    uint8_t swapped[ACTION_MAP_BYTES] = {1, ACT_NONE, ACT_DENY, ACT_APPROVE, ACT_DISPLAY_TOGGLE,  ACT_NEXT, ACT_PREV, ACT_HOME, ACT_NONE};
     CHECK(action_map_decode(&m2, swapped, sizeof swapped));
     CHECK(action_for(&m2, o_tap) == ACT_NEXT && action_for(&m2, (gesture_event_t){BTN_SILVER, GEST_HOLD}) == ACT_APPROVE);
     /* rejected: approve on a tap (unsafe), bad version, bad action, bad length */
