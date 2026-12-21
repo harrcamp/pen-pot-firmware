@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pen Pot · The pen cup that knows how much ink you have left</title>
-<meta name="claude:search" content="A product landing page for the Pen Pot, an aluminum smart pen cup, with scroll animations, an interactive sunrise light bar demo, clickable buttons, price tiers and a reserve flow. Similar to a Kickstarter pre-launch or Apple-style product page.">
-<meta name="description" content="Pen Pot weighs every pen you drop in and tells you how much ink and writing it has left. Solar powered, open source, machined aluminum. Reserve yours.">
-<meta property="og:title" content="Pen Pot · Know how much ink is left">
-<meta property="og:description" content="A solar powered aluminum pen cup that weighs every pen and shows how much writing is left. Reserve the $69 super early bird.">
+<title>Pen Pot · The pencil cup with buttons for your AI agent</title>
+<meta name="claude:search" content="A product landing page for the Pen Pot, an aluminum pencil cup with programmable buttons that approve AI coding agent requests, with an interactive approval demo, a sunrise light bar demo, price tiers and a reserve flow. Similar to a Kickstarter pre-launch or Apple-style product page.">
+<meta name="description" content="Pen Pot is a solar powered aluminum pencil cup with two programmable buttons. Approve your AI agent's requests with a hold of the orange button. Reserve yours.">
+<meta property="og:title" content="Pen Pot · Say yes to your AI with your thumb">
+<meta property="og:description" content="A solar powered aluminum pencil cup with programmable buttons that approve your AI agent. Reserve the early bird.">
 <style>
 :root{
   --bg:#EAE8E2; --paper:#F4F2EC; --ink:#161616; --muted:#6B6A66; --line:#D4D1C8;
@@ -83,24 +83,27 @@ nav .btn{padding:11px 20px;font-size:14px}
 .problem h2{max-width:18ch;margin:18px auto 22px}
 .problem p{margin:0 auto}
 
-/* how (sticky scroll) */
-.how{padding:0;background:var(--paper)}
-.how .scroller{height:300vh;position:relative}
-.how .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:var(--max);margin:0 auto;padding:0 24px}
-.steps{position:relative;height:300px}
-.step{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
-.step.on{opacity:1;transform:none}
-.step .num{font-size:14px;font-weight:700;color:var(--orange);letter-spacing:.1em}
-.step h2{margin:12px 0 18px}
-.progress{display:flex;gap:8px;margin-top:10px;position:absolute;bottom:-20px}
-.progress i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}
-.progress i.on{background:var(--ink);width:48px}
-.topview{width:100%;max-width:440px;margin:0 auto}
-.topview svg{width:100%;height:auto}
-.hole{transition:fill .4s}
-.pencap{transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s}
-.lc{transition:r .3s,fill .3s}
-@media(max-width:900px){.how .pin{grid-template-columns:1fr;align-content:center;gap:10px}.steps{height:240px}.topview{max-width:300px}}
+/* how: approval demo */
+.how{background:var(--paper)}
+.demo{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.rules{list-style:none;margin-top:26px;display:grid;gap:10px}
+.rules li{background:#fff;border-radius:14px;padding:12px 16px;font-size:15px;color:#3d3c39}
+.demo-box{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.term{background:#121212;color:#d8d4ca;border-radius:18px;padding:18px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:340px;overflow:hidden;white-space:pre-wrap}
+.term .ok{color:#7fd49a}.term .no{color:#ff8a7a}.term .ask{color:#f0a36f}.term .dim{color:#7c776d}
+.demo-dev{background:linear-gradient(160deg,#dfe0e2,#b7b9bd);border-radius:26px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.dscreen{background:var(--eink);border-radius:10px;padding:14px;width:100%;min-height:180px;display:flex;flex-direction:column;transition:opacity .15s}
+.dl{font-size:10px;font-weight:700;letter-spacing:.06em;border-bottom:1.5px solid var(--ink);padding-bottom:7px}
+.dask{font-size:11px;margin-top:10px;color:#55534d}
+.dcmd{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px;word-break:break-word}
+.dfoot{margin-top:auto;font-size:9.5px;font-weight:700;letter-spacing:.06em}
+.dbar{width:100%;height:8px;border-radius:4px;background:#ECEBE6;overflow:hidden}
+.dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2762E,#F9DE9A)}
+.dbtns{display:flex;gap:26px}
+.demo-dev .dbtns .kbtn{position:relative;bottom:auto;left:auto;right:auto;width:62px;height:62px}
+.dhint{font-size:12px;color:#55534d;text-align:center}
+.chip.lite{border-color:var(--line);color:var(--ink)}.chip.lite.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.demo-box{grid-template-columns:1fr}.term{min-height:200px}}
 
 /* screens */
 .screens .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
@@ -267,11 +270,11 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
     <ul>
       <li><a href="#how">How it works</a></li>
       <li><a href="#glow">Light bar</a></li>
-      <li><a href="#features">Design</a></li>
+      <li><a href="#buttons">Buttons</a></li>
       <li><a href="#specs">Specs</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <button class="btn btn-primary" data-reserve="super">Reserve · $69</button>
+    <button class="btn btn-primary" data-reserve="super">Reserve</button>
   </div>
 </nav>
 
@@ -280,11 +283,11 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
   <div class="wrap">
     <div>
       <div class="eyebrow reveal">Pre-orders open</div>
-      <h1 class="reveal d1">Never pick up<br>a dead pen <span>again.</span></h1>
-      <p class="lede reveal d2">Pen Pot weighs every pen you drop in and tells you exactly how much ink, and how many metres of writing, it has left.</p>
+      <h1 class="reveal d1">A pencil cup that says yes <span>to your AI.</span></h1>
+      <p class="lede reveal d2">Pen Pot is a solid aluminum desk cup with two big programmable buttons. When your coding agent asks permission, the request appears on its screen. Hold orange to approve.</p>
       <div class="ctas reveal d3">
-        <button class="btn btn-orange" data-reserve="super">Reserve the $69 early bird</button>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+        <button class="btn btn-orange" data-reserve="super">Reserve the early bird</button>
+        <a class="btn btn-ghost" href="#how">Try the buttons</a>
       </div>
       <p class="note reveal d3"><b>$5 refundable deposit</b> holds your place and your price. Ships to the first backers in early 2028.</p>
     </div>
@@ -292,48 +295,41 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
       <div class="floor"></div>
       <div class="pot" id="heroPot">
         <svg viewBox="0 0 300 440" aria-label="Pen Pot, front view">
-          <!-- pen dropping in -->
-          <g class="pen-drop">
-            <rect x="182" y="-40" width="12" height="150" rx="6" fill="#1d1d1f"/>
-            <rect x="182" y="-40" width="12" height="30" rx="6" fill="#EC6E28"/>
-            <rect x="193" y="-30" width="3" height="40" rx="1.5" fill="#6e6e70"/>
-          </g>
           <g class="pen-static">
-            <rect x="96" y="-8" width="11" height="80" rx="5.5" fill="#2b4c7e"/>
-            <rect x="120" y="-28" width="9" height="100" rx="4.5" fill="#d9c08a"/>
-            <polygon points="120,-28 129,-28 124.5,-44" fill="#e8d8b4"/>
-            <rect x="141" y="-2" width="11" height="80" rx="5.5" fill="#8a1f2a"/>
+            <rect x="70" y="-24" width="10" height="100" rx="5" fill="#E9C46A" transform="rotate(-8 75 60)"/>
+            <polygon points="70,-24 80,-24 75,-40" fill="#e8d8b4" transform="rotate(-8 75 60)"/>
+            <rect x="104" y="-6" width="11" height="80" rx="5.5" fill="#2b4c7e" transform="rotate(-3 110 60)"/>
+            <rect x="140" y="-34" width="9" height="110" rx="4.5" fill="#E9C46A"/>
+            <polygon points="140,-34 149,-34 144.5,-50" fill="#e8d8b4"/>
+            <rect x="176" y="-14" width="12" height="90" rx="6" fill="#1d1d1f" transform="rotate(5 182 60)"/>
+            <rect x="176" y="-14" width="12" height="22" rx="6" fill="#EC6E28" transform="rotate(5 182 60)"/>
+            <rect x="212" y="0" width="9" height="80" rx="4.5" fill="#E9C46A" transform="rotate(9 216 60)"/>
+            <polygon points="212,0 221,0 216.5,-15" fill="#e8d8b4" transform="rotate(9 216 60)"/>
           </g>
-          <!-- body -->
           <rect x="20" y="40" width="260" height="390" rx="36" fill="url(#alu)"/>
           <rect x="20" y="40" width="260" height="390" rx="36" fill="url(#grain)"/>
-          <!-- top roll -->
           <rect x="20" y="40" width="260" height="14" rx="7" fill="#EEF0F1" opacity=".75"/>
-          <!-- solar band -->
           <rect x="20" y="54" width="260" height="94" fill="url(#solar)"/>
           <rect x="20" y="54" width="260" height="94" fill="url(#grain)"/>
           <line x1="20" y1="54" x2="280" y2="54" stroke="#fff" stroke-opacity=".5"/>
           <line x1="20" y1="148" x2="280" y2="148" stroke="#000" stroke-opacity=".08"/>
-          <!-- screen -->
           <rect x="62" y="170" width="118" height="244" rx="9" fill="#E4E2DA" stroke="#000" stroke-opacity=".07"/>
           <g font-family="Inter,Helvetica,Arial,sans-serif" fill="#161616">
-            <text x="76" y="196" font-size="10" font-weight="700" letter-spacing=".6" id="hsLabel">PEN 5</text>
+            <text x="76" y="196" font-size="10" font-weight="700" letter-spacing=".6" id="hsLabel">CLAUDE CODE</text>
             <line x1="76" y1="204" x2="166" y2="204" stroke="#161616" stroke-width="1.4"/>
-            <text x="74" y="276" font-size="62" font-weight="800" letter-spacing="-3" id="hsBig">38</text>
-            <text x="150" y="236" font-size="16" font-weight="700" id="hsPct">%</text>
-            <text x="76" y="298" font-size="9" font-weight="700" letter-spacing=".6">INK LEFT</text>
+            <text x="76" y="232" font-size="11" font-weight="600" id="hsAsk">wants to run</text>
+            <text x="76" y="262" font-size="17" font-weight="800" letter-spacing="-.4" id="hsCmd1">git push</text>
+            <text x="76" y="284" font-size="17" font-weight="800" letter-spacing="-.4" id="hsCmd2">origin main</text>
             <line x1="76" y1="312" x2="166" y2="312" stroke="#161616" stroke-width="1.4"/>
-            <text x="76" y="334" font-size="9" font-weight="700" letter-spacing=".6">WRITING LEFT</text>
-            <text x="76" y="362" font-size="22" font-weight="700" letter-spacing="-.5" id="hsVal">≈ 210 m</text>
+            <text x="76" y="336" font-size="9" font-weight="700" letter-spacing=".6">HOLD ORANGE</text>
+            <text x="76" y="350" font-size="9" font-weight="700" letter-spacing=".6">TO APPROVE</text>
+            <text x="76" y="392" font-size="30" font-weight="800" id="hsState"></text>
           </g>
-          <!-- light bar -->
           <rect x="207" y="200" width="8" height="208" rx="4" fill="#ECEBE6"/>
           <rect x="207" y="200" width="8" height="208" rx="4" fill="url(#lbgrad)" class="lb-glow"/>
           <rect x="199" y="196" width="24" height="216" rx="12" fill="url(#lbgrad)" class="lb-glow" filter="url(#soft)" opacity=".5"/>
-          <!-- right side buttons hint -->
           <rect x="279" y="355" width="6" height="22" rx="3" fill="#C9CBCE"/>
           <rect x="279" y="385" width="6" height="22" rx="3" fill="#EC6E28"/>
-          <!-- foot roll -->
           <rect x="20" y="414" width="260" height="16" rx="8" fill="#000" opacity=".06"/>
         </svg>
       </div>
@@ -342,70 +338,48 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
 </header>
 
 <div class="strip"><div class="track">
-  <span>Weighs every pen</span><span>Solar powered, no charging port</span><span>Machined aluminum</span><span>Glows before sunrise and sunset</span><span>Open source firmware</span><span>Six pens plus a pencil well</span>
-  <span>Weighs every pen</span><span>Solar powered, no charging port</span><span>Machined aluminum</span><span>Glows before sunrise and sunset</span><span>Open source firmware</span><span>Six pens plus a pencil well</span>
+  <span>Approve your AI agent with a button</span><span>Solar powered, no charging port</span><span>Machined aluminum</span><span>Glows before sunrise and sunset</span><span>Open source firmware</span><span>One big open cup</span>
+  <span>Approve your AI agent with a button</span><span>Solar powered, no charging port</span><span>Machined aluminum</span><span>Glows before sunrise and sunset</span><span>Open source firmware</span><span>One big open cup</span>
 </div></div>
 
 <!-- PROBLEM -->
 <section class="problem">
   <div class="wrap">
     <div class="eyebrow reveal">The problem</div>
-    <h2 class="reveal d1">You can't see ink. So you find out it's gone mid-sentence.</h2>
-    <p class="lede reveal d2">Every good pen hides how much it has left. Pen Pot measures it for you, quietly, every time you put one back.</p>
+    <h2 class="reveal d1">Your agent keeps asking. You keep switching windows.</h2>
+    <p class="lede reveal d2">Every "can I run this?" pulls you out of what you were doing. Pen Pot puts the question on your desk and the answer under your thumb.</p>
   </div>
 </section>
 
-<!-- HOW IT WORKS (sticky) -->
+<!-- HOW IT WORKS: live approval demo -->
 <section class="how" id="how">
-  <div class="scroller" id="howScroller">
-    <div class="pin">
-      <div class="steps">
-        <div class="step on" data-step="0">
-          <div class="num">01 · DROP IT IN</div>
-          <h2>Six pens. One pencil well.</h2>
-          <p class="lede">Every pen gets its own wide round hole. Up to 22 pencils share a well at the back, because one HB is much like another.</p>
+  <div class="wrap demo">
+    <div>
+      <div class="eyebrow reveal">How it works</div>
+      <h2 class="reveal d1">Read it. Hold. Done.</h2>
+      <p class="lede reveal d2" style="margin-top:18px">A tiny Claude Code plugin sends each permission request to the cup over Bluetooth. Approving takes a deliberate one-second hold, so a bump never says yes.</p>
+      <ol class="rules reveal d3">
+        <li><b>Silver tap</b> scrolls through waiting requests</li>
+        <li><b>Orange hold, 1 second</b> approves while the light bar fills</li>
+        <li><b>Orange double tap</b> denies</li>
+        <li><b>No answer</b> and your agent simply asks on screen as usual</li>
+      </ol>
+    </div>
+    <div class="demo-box reveal">
+      <div class="term" id="term"></div>
+      <div class="demo-dev">
+        <div class="dscreen" id="dscreen">
+          <div class="dl">CLAUDE CODE · <span id="dq">1 of 3</span></div>
+          <div class="dask">wants to run</div>
+          <div class="dcmd" id="dcmd">npm test</div>
+          <div class="dfoot" id="dfoot">HOLD ORANGE TO APPROVE</div>
         </div>
-        <div class="step" data-step="1">
-          <div class="num">02 · IT WEIGHS</div>
-          <h2>Four load cells feel every gram.</h2>
-          <p class="lede">The whole insert floats on four corner sensors. Pen Pot works out which hole moved and how much the pen in it weighs.</p>
+        <div class="dbar"><i id="dfill"></i></div>
+        <div class="dbtns">
+          <button class="kbtn silver small" id="dSilver" aria-label="Silver: next request"></button>
+          <button class="kbtn orange small" id="dOrange" aria-label="Orange: hold to approve, double tap to deny"></button>
         </div>
-        <div class="step" data-step="2">
-          <div class="num">03 · IT TELLS YOU</div>
-          <h2>Ink left. Writing left.</h2>
-          <p class="lede">Weight goes down as ink goes out. Pen Pot turns that into a percentage and a distance you can actually picture.</p>
-        </div>
-        <div class="progress"><i class="on"></i><i></i><i></i></div>
-      </div>
-      <div class="topview">
-        <svg viewBox="0 0 400 400" id="topSvg" aria-label="Pen Pot from above">
-          <rect x="10" y="10" width="380" height="380" rx="60" fill="url(#alu)"/>
-          <rect x="10" y="10" width="380" height="380" rx="60" fill="url(#grain)"/>
-          <rect x="28" y="28" width="344" height="344" rx="46" fill="#1a1a1a" opacity=".18"/>
-          <rect x="30" y="30" width="340" height="340" rx="44" fill="url(#deck)"/>
-          <!-- pencil well (back = top of drawing) -->
-          <rect x="46" y="52" width="308" height="102" rx="26" fill="#BDB8AE" class="hole" id="well"/>
-          <g id="pencils">
-            <g class="pencap" style="transform:translateY(-30px);opacity:0"><circle cx="90" cy="104" r="13" fill="#E9C46A"/><circle cx="90" cy="104" r="4" fill="#3a3a3a"/></g>
-            <g class="pencap" style="transform:translateY(-30px);opacity:0"><circle cx="128" cy="96" r="13" fill="#E9C46A"/><circle cx="128" cy="96" r="4" fill="#3a3a3a"/></g>
-            <g class="pencap" style="transform:translateY(-30px);opacity:0"><circle cx="160" cy="114" r="13" fill="#E9C46A"/><circle cx="160" cy="114" r="4" fill="#3a3a3a"/></g>
-          </g>
-          <!-- 6 holes: back row y=?, front row nearer bottom -->
-          <g id="holes"></g>
-          <!-- load cells -->
-          <g id="cells">
-            <circle class="lc" cx="22" cy="22" r="0" fill="#EC6E28"/>
-            <circle class="lc" cx="378" cy="22" r="0" fill="#EC6E28"/>
-            <circle class="lc" cx="22" cy="378" r="0" fill="#EC6E28"/>
-            <circle class="lc" cx="378" cy="378" r="0" fill="#EC6E28"/>
-          </g>
-          <text x="200" y="398" text-anchor="middle" font-size="11" font-family="Inter,Arial" fill="#6B6A66" letter-spacing="2">FRONT · SCREEN SIDE</text>
-          <g id="readout" opacity="0" style="transition:opacity .5s">
-            <rect x="232" y="212" width="132" height="58" rx="12" fill="#161616"/>
-            <text x="246" y="236" font-size="11" font-family="Inter,Arial" fill="#bbb" letter-spacing="1">PEN 5 · 9.84 g</text>
-            <text x="246" y="258" font-size="17" font-weight="700" font-family="Inter,Arial" fill="#fff">38% · ≈ 210 m</text>
-          </g>
-        </svg>
+        <p class="dhint">Try it: hold the orange button. Double tap to deny.</p>
       </div>
     </div>
   </div>
@@ -415,42 +389,31 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
 <section class="screens" id="screens">
   <div class="wrap">
     <div class="eyebrow reveal">The screen</div>
-    <h2 class="reveal d1">Three numbers. Nothing else.</h2>
-    <p class="lede reveal d2" style="margin-top:18px">A portrait e-ink panel that reads like paper, holds its image with zero power, and only shows what you need.</p>
+    <h2 class="reveal d1">Only what you need to decide.</h2>
+    <p class="lede reveal d2" style="margin-top:18px">A portrait e-ink panel that reads like paper and holds its image with zero power.</p>
     <div class="grid">
       <div class="ecard reveal">
-        <div class="lbl">PEN 5</div>
-        <div class="big"><span class="count" data-to="38">0</span><sup>%</sup></div>
-        <div class="sub">INK LEFT</div>
-        <div class="tiny" style="margin-top:18px;font-weight:700;letter-spacing:.06em">WRITING LEFT</div>
-        <div class="val">≈ <span class="count" data-to="210">0</span> m</div>
+        <div class="lbl">CLAUDE CODE</div>
+        <div class="tiny" style="margin-top:22px;font-weight:700;letter-spacing:.06em">WANTS TO RUN</div>
+        <div class="val" style="margin-top:10px">git push origin main</div>
+        <div class="sub" style="margin-top:auto;border:0;padding:0">HOLD ORANGE TO APPROVE</div>
       </div>
       <div class="ecard reveal d1">
-        <div class="lbl">5 PENS &nbsp;·&nbsp; 1 LOW</div>
-        <div class="bars">
-          <div><span>1<em>84%</em></span><b style="--h:84%"></b></div>
-          <div><span>2<em>8%</em></span><b style="--h:8%"></b></div>
-          <div><span>3<em style="font-size:12px;font-weight:500">empty</em></span><b style="--h:0%;opacity:.25"></b></div>
-          <div><span>4<em>61%</em></span><b style="--h:61%"></b></div>
-          <div><span>5<em>38%</em></span><b style="--h:38%"></b></div>
-          <div><span>6<em>47%</em></span><b style="--h:47%"></b></div>
-        </div>
-        <div class="sub" style="margin-top:auto;border:0;padding:0">7 PENCILS · WRITING LEFT</div>
-        <div class="val">≈ 312 km</div>
+        <div class="lbl">WAITING</div>
+        <div class="big"><span class="count" data-to="3">0</span></div>
+        <div class="sub">REQUESTS</div>
+        <div class="tiny" style="margin-top:18px">npm test<br>edit src/app.ts<br>rm -rf dist</div>
       </div>
       <div class="ecard reveal d2">
-        <div class="lbl">PENCILS</div>
-        <div class="big"><span class="count" data-to="7">0</span></div>
-        <div class="sub">IN THE WELL</div>
-        <div class="tiny" style="margin-top:18px;font-weight:700;letter-spacing:.06em">WRITING LEFT</div>
-        <div class="val">≈ <span class="count" data-to="312">0</span> km</div>
-        <div class="tiny">all pencils together</div>
+        <div class="lbl">LONG COMMAND · PAGE 2 OF 3</div>
+        <div class="tiny" style="margin-top:22px;font-size:14px;line-height:1.5;font-family:ui-monospace,Menlo,monospace;color:#161616">… --exclude node_modules<br>--delete ./build/<br>deploy@prod:/srv/app</div>
+        <div class="sub" style="margin-top:auto;border:0;padding:0">READ ALL PAGES TO APPROVE</div>
       </div>
     </div>
     <div class="captions">
-      <p class="reveal">Pick up and put back a pen. Its card shows up on its own.</p>
-      <p class="reveal d1">Tap the silver button for the whole desk at a glance.</p>
-      <p class="reveal d2">Pencils are pooled into one number, because they're all alike.</p>
+      <p class="reveal">The request, in big type, with the agent's name.</p>
+      <p class="reveal d1">Several at once? Tap silver to step through them.</p>
+      <p class="reveal d2">Long commands are paged, and approve stays locked until you've seen every page.</p>
     </div>
   </div>
 </section>
@@ -473,7 +436,7 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
         <rect x="5" y="5" width="140" height="200" rx="20" fill="url(#alu)"/>
         <rect x="5" y="12" width="140" height="48" fill="url(#solar)"/>
         <rect x="24" y="76" width="62" height="118" rx="5" fill="#E4E2DA"/>
-        <text x="32" y="130" font-family="Inter,Arial" font-weight="800" font-size="30" fill="#161616">38</text>
+        <text x="32" y="104" font-family="Inter,Arial" font-weight="700" font-size="8" fill="#161616">READY</text><text x="32" y="140" font-family="Inter,Arial" font-weight="800" font-size="26" fill="#161616">0</text><text x="32" y="156" font-family="Inter,Arial" font-weight="700" font-size="7" fill="#161616">WAITING</text>
         <rect x="100" y="86" width="5" height="104" rx="2.5" fill="#ECEBE6"/>
         <rect x="100" y="86" width="5" height="104" rx="2.5" id="miniBar" fill="#F6A95A" opacity="0"/>
         <rect x="92" y="80" width="21" height="116" rx="10" id="miniHalo" fill="#F6A95A" opacity="0" filter="url(#soft)"/>
@@ -487,14 +450,15 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
   <div class="wrap">
     <div class="side reveal" aria-label="Right side of the Pen Pot">
       <div class="band"></div>
-      <button class="kbtn silver" id="bSilver" aria-label="Silver button: next pen"><span>NEXT PEN</span></button>
-      <button class="kbtn orange" id="bOrange" aria-label="Orange button: screen on or off"><span>SCREEN</span></button>
+      <button class="kbtn silver" id="bSilver" aria-label="Silver button"><span id="sLbl">NEXT</span></button>
+      <button class="kbtn orange" id="bOrange" aria-label="Orange button"><span id="oLbl">APPROVE</span></button>
     </div>
     <div>
-      <div class="eyebrow reveal">Two buttons</div>
-      <h2 class="reveal d1">Big, clicky and fun to push.</h2>
-      <p class="lede reveal d2" style="margin-top:20px">Silver flips through your pens. Orange turns the screen on and off. Sealed with O-rings so dust and coffee stay out. Go on, try them.</p>
-      <div class="miniscreen reveal d3" id="mini"><span id="miniLbl" style="font-weight:700;letter-spacing:.06em;font-size:13px">PEN 5</span><b id="miniVal">38%</b></div>
+      <div class="eyebrow reveal">Programmable</div>
+      <h2 class="reveal d1">Two big buttons. Any job you like.</h2>
+      <p class="lede reveal d2" style="margin-top:20px">Out of the box they answer your agent. Remap them from Claude Code to start a timer, mute a call or run a script. Clicky, O-ring sealed, and fun to push. Go on, try them.</p>
+      <div class="chips reveal d3" id="modeChips" style="margin-top:22px"><button class="chip lite on" data-m="0">AI approvals</button><button class="chip lite" data-m="1">Focus timer</button><button class="chip lite" data-m="2">Meeting mute</button></div>
+      <div class="miniscreen reveal d3" id="mini"><span id="miniLbl" style="font-weight:700;letter-spacing:.06em;font-size:13px">READY</span><b id="miniVal">0 waiting</b></div>
     </div>
   </div>
 </section>
@@ -507,26 +471,26 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
     <div class="grid">
       <div class="card reveal">
         <svg class="ico" viewBox="0 0 56 56"><circle cx="28" cy="28" r="10" fill="#EC6E28"/><g stroke="#EC6E28" stroke-width="3" stroke-linecap="round"><path d="M28 6v7M28 43v7M6 28h7M43 28h7M12 12l5 5M39 39l5 5M12 44l5-5M39 17l5-5"/></g></svg>
-        <div><h3>Solar, with no port</h3><p>A band of aluminum-textured solar film near the top drinks in desk light. There is no cable, ever.</p></div>
+        <div><h3>Solar, with no port</h3><p>A band of aluminum-textured solar film near the top runs it on desk light. There is no cable, ever.</p></div>
       </div>
       <div class="card reveal d1">
         <svg class="ico" viewBox="0 0 56 56"><rect x="8" y="8" width="40" height="40" rx="11" fill="none" stroke="#161616" stroke-width="3"/><rect x="14" y="14" width="28" height="28" rx="6" fill="#D4D1C8"/></svg>
-        <div><h3>One piece of aluminum</h3><p>A bead-blasted, hard-anodized sleeve with phone-style corners, rolled edges top and bottom, and no visible screws.</p></div>
+        <div><h3>One big open cup</h3><p>A single wide opening holds a fistful of pencils, pens and markers. Bead-blasted aluminum with phone-style corners.</p></div>
       </div>
       <div class="card reveal d2">
         <svg class="ico" viewBox="0 0 56 56"><path d="M8 40h40" stroke="#161616" stroke-width="3" stroke-linecap="round"/><path d="M12 40c0-9 7-16 16-16s16 7 16 16" fill="#D4D1C8"/><rect x="10" y="42" width="36" height="4" rx="2" fill="#161616"/></svg>
-        <div><h3>Floats on your desk</h3><p>A hidden silicone grip ring under a soft 5 mm roll. It sets down silently and never scratches.</p></div>
+        <div><h3>Floats on your desk</h3><p>A hidden silicone grip ring under a soft rolled edge. It sets down silently and never scratches.</p></div>
       </div>
       <div class="card dark wide reveal">
-        <div><div class="eyebrow">Open source · MIT</div><h3 style="margin-top:10px;font-size:28px">The firmware is yours to read, fork and improve.</h3><p>Sunrise maths, weighing, the light bar, every line is public on GitHub.</p></div>
-        <div class="code"><span class="c">// light_bar.c: glow 30 minutes before the sun</span>
-<span class="k">if</span> (mins_to(sunrise) &lt;= 30) bar_fade(ROSE, GOLD);
-<span class="k">if</span> (mins_to(sunset)  &lt;= 30) bar_fade(ORANGE, GOLD);</div>
+        <div><div class="eyebrow">Open source · MIT</div><h3 style="margin-top:10px;font-size:28px">The firmware and the plugin are yours to read and change.</h3><p>One command installs the Claude Code plugin. No app, no background service. Every message is signed, and approve only ever works on a hold.</p></div>
+        <div class="code"><span class="c"># install the bridge, then pair</span>
+<span class="k">claude</span> plugin install pen-pot
+<span class="k">/pen-pot:pair</span>   <span class="c"># hold both buttons 5 s, type the code</span></div>
         <a class="btn btn-ghost" style="margin-top:18px;align-self:flex-start;color:#f1eee7;box-shadow:inset 0 0 0 1.5px #f1eee7" href="https://github.com/harrcamp/pen-pot-firmware" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="card reveal d1">
         <svg class="ico" viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="none" stroke="#161616" stroke-width="3"/><path d="M28 16v12l8 6" stroke="#EC6E28" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-        <div><h3>Set it once</h3><p>Tell it the time and your city from your phone the first day. After that it just runs.</p></div>
+        <div><h3>Safe by default</h3><p>If you don't answer, nothing is denied. Your agent just asks on screen as it always has.</p></div>
       </div>
     </div>
   </div>
@@ -538,19 +502,17 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
     <div>
       <div class="eyebrow reveal">Specs</div>
       <h2 class="reveal d1" style="margin-bottom:30px">The details.</h2>
-      <img class="reveal d2" src="pen_pot_iso.png" alt="Pen Pot rendering showing the six pen holes, pencil well, screen and orange button" onerror="this.style.display='none'">
     </div>
     <dl class="reveal d1">
       <dt>Size</dt><dd>90 × 90 × 132 mm (3.5 × 3.5 × 5.2 in)</dd>
-      <dt>Weight</dt><dd>About 710 g</dd>
       <dt>Body</dt><dd>Bead-blasted, hard-anodized aluminum, one piece</dd>
-      <dt>Holds</dt><dd>6 pens up to 23 mm across, plus a well for about 22 pencils, 80 mm deep</dd>
-      <dt>Sensing</dt><dd>4 corner load cells under a floating insert</dd>
+      <dt>Holds</dt><dd>One big open cup for pencils, pens and markers</dd>
       <dt>Screen</dt><dd>2.9 in portrait e-ink under flush cover glass</dd>
-      <dt>Light bar</dt><dd>71 mm matte opal strip, 8 RGB LEDs</dd>
+      <dt>Light bar</dt><dd>Matte opal strip, RGB LEDs</dd>
+      <dt>Buttons</dt><dd>2 × 14 mm clicky, O-ring sealed, fully programmable</dd>
+      <dt>Connection</dt><dd>Bluetooth Low Energy, signed messages</dd>
+      <dt>Works with</dt><dd>Claude Code through a one-command plugin</dd>
       <dt>Power</dt><dd>Indoor solar band and internal battery. No port.</dd>
-      <dt>Controls</dt><dd>2 × 14 mm clicky buttons, O-ring sealed</dd>
-      <dt>Setup</dt><dd>Phone app over Bluetooth, once</dd>
       <dt>Firmware</dt><dd>Open source, MIT license</dd>
     </dl>
   </div>
@@ -580,18 +542,19 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
   <div class="wrap">
     <div class="eyebrow reveal">Questions</div>
     <h2 class="reveal d1" style="margin-bottom:30px">Good to know.</h2>
-    <details><summary>How does it know how much ink is left?</summary><p>The first time you put a new pen in, Pen Pot records its full weight. As you write, the pen gets lighter. Pen Pot compares the two and turns the difference into a percentage and an estimate of the writing distance left.</p></details>
-    <details><summary>Which pens work?</summary><p>Any pen up to 23 mm across, including chunky fountain pens: ballpoints, gels, rollerballs, fountain pens and markers. Pencils go in the well at the back, which holds about 22, and are counted together.</p></details>
+    <details><summary>Which AI agents does it work with?</summary><p>Claude Code today, through a small open source plugin. Because the buttons and the bridge are open source, other agents and tools can be added.</p></details>
+    <details><summary>Could I approve something by accident?</summary><p>Approving needs a deliberate one-second hold of the orange button, and long commands stay locked until you've paged through all of them. A bump or a single tap never approves.</p></details>
+    <details><summary>What happens if I ignore a request?</summary><p>Nothing is denied. The request quietly leaves the cup and your agent asks on screen as usual.</p></details>
+    <details><summary>Can I use the buttons for other things?</summary><p>Yes. Both buttons are fully programmable from Claude Code, for timers, mute, scripts or anything you can trigger from your computer.</p></details>
     <details><summary>Does it ever need charging?</summary><p>No. The solar band runs it from normal desk light, and an internal battery covers dark days. There is no port to plug in.</p></details>
     <details><summary>What does the $5 deposit do?</summary><p>It holds your place and your price tier. When the campaign launches we email you a private link to complete your order. You can ask for your $5 back at any time before then.</p></details>
     <details><summary>When will it ship?</summary><p>We're finishing the working prototype now. Our target is to ship to the first backers in early 2028, and we'll email every reservation with honest updates along the way.</p></details>
-    <details><summary>Is the firmware really open source?</summary><p>Yes, under the MIT license. The code is on GitHub today, and you're welcome to read it, fork it or send improvements.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">Know before you write.</h2>
+    <h2 class="reveal">Stay in flow. Say yes with your thumb.</h2>
     <button class="btn btn-orange reveal d1" data-reserve="super">Reserve yours for $5</button>
   </div>
 </section>
@@ -664,29 +627,27 @@ function countUp(el){const to=+el.dataset.to,t0=performance.now(),d=1400;(functi
 const screens=document.getElementById('screens');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){screens.classList.add('live');screens.querySelectorAll('.count').forEach(countUp);o.disconnect()}}),{threshold:.3}).observe(screens);
 
-// hero screen cycles through pens, synced with pen drop
-const heroData=[["PEN 5","38","≈ 210 m"],["PEN 2","8","≈ 44 m"],["PEN 1","84","≈ 1.2 km"],["PENCILS","7","≈ 312 km"]];
-let hi=0;const hsL=document.getElementById('hsLabel'),hsB=document.getElementById('hsBig'),hsV=document.getElementById('hsVal'),hsP=document.getElementById('hsPct');
-setInterval(()=>{hi=(hi+1)%heroData.length;const d=heroData[hi];hsL.textContent=d[0];hsB.textContent=d[1];hsV.textContent=d[2];hsP.style.display=d[0]==="PENCILS"?"none":"";},3500);
+// hero screen cycles through requests
+const heroData=[["CLAUDE CODE","wants to run","git push","origin main"],["CLAUDE CODE","wants to edit","src/app.ts",""],["CLAUDE CODE","wants to run","npm test",""]];
+let hi=0;const $=id=>document.getElementById(id);
+setInterval(()=>{const st=$('hsState');if(st.textContent){hi=(hi+1)%heroData.length;const d=heroData[hi];$('hsLabel').textContent=d[0];$('hsAsk').textContent=d[1];$('hsCmd1').textContent=d[2];$('hsCmd2').textContent=d[3];st.textContent=''}else{st.textContent='✓'}},2200);
 
-// top view holes
-const holesG=document.getElementById('holes');const xs=[97,200,303],ys=[214,314];const colors=["#2b4c7e","#1d1d1f","#8a1f2a","#2e6b4f","#EC6E28","#5b4a8a"];
-let idx=0;ys.forEach(y=>xs.forEach(x=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');
-g.innerHTML=`<circle class="hole" cx="${x}" cy="${y}" r="48" fill="#BDB8AE"/><circle cx="${x}" cy="${y}" r="48" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><g class="pencap" style="transform:translateY(-40px);opacity:0;transform-box:fill-box"><circle cx="${x}" cy="${y}" r="26" fill="${colors[idx]}"/><circle cx="${x-6}" cy="${y-6}" r="6" fill="#fff" opacity=".25"/></g>`;holesG.appendChild(g);idx++}));
-const caps=[...holesG.querySelectorAll('.pencap'),...document.querySelectorAll('#pencils .pencap')];
-const cells=document.querySelectorAll('.lc');const readout=document.getElementById('readout');
-const steps=document.querySelectorAll('.step'),pbar=document.querySelectorAll('.progress i');const scroller=document.getElementById('howScroller');
-function howUpdate(){
-  const r=scroller.getBoundingClientRect();const total=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/total));
-  const s=p<.34?0:p<.67?1:2;
-  steps.forEach((el,i)=>el.classList.toggle('on',i===s));pbar.forEach((el,i)=>el.classList.toggle('on',i===s));
-  const shown=Math.round(Math.min(1,p/.3)*caps.length);
-  caps.forEach((c,i)=>{const on=i<shown;c.style.transform=on?'translateY(0)':'translateY(-40px)';c.style.opacity=on?1:0});
-  cells.forEach(c=>c.setAttribute('r',s>=1?10+Math.sin(performance.now()/200)*2:0));
-  readout.setAttribute('opacity',s===2?1:0);
-  holesG.querySelectorAll('.hole')[4].setAttribute('fill',s===2?'#F4C9A8':'#BDB8AE');
-}
-addEventListener('scroll',howUpdate,{passive:true});setInterval(howUpdate,120);howUpdate();
+// approval demo
+const reqs=[{a:'run',c:'npm test'},{a:'edit',c:'src/app.ts'},{a:'run',c:'git push origin main'}];
+let q=reqs.slice(),qi=0;const term=$('term'),dcmd=$('dcmd'),dq=$('dq'),dfill=$('dfill'),dfoot=$('dfoot');
+function log(h){term.innerHTML+=h+'\n';term.scrollTop=term.scrollHeight}
+function esc(t){return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showReq(){if(!q.length){dq.textContent='0 waiting';dcmd.textContent='All clear';dfoot.textContent='NEW REQUESTS IN A MOMENT';setTimeout(()=>{q=reqs.slice();qi=0;q.forEach(r=>log('<span class="ask">? Claude wants to '+r.a+':</span> '+esc(r.c)+' <span class="dim">(sent to Pen Pot)</span>'));showReq()},2600);return}
+  qi=qi%q.length;dq.textContent=(qi+1)+' of '+q.length;dcmd.textContent=q[qi].c;$('dscreen').querySelector('.dask').textContent='wants to '+q[qi].a;dfoot.textContent='HOLD ORANGE TO APPROVE'}
+log('<span class="dim">$ claude</span>');q.forEach(r=>log('<span class="ask">? Claude wants to '+r.a+':</span> '+esc(r.c)+' <span class="dim">(sent to Pen Pot)</span>'));showReq();
+function resolve(ok){const r=q.splice(qi,1)[0];log(ok?'<span class="ok">✓ Approved on Pen Pot:</span> '+esc(r.c):'<span class="no">✗ Denied on Pen Pot:</span> '+esc(r.c));dfill.style.transition='none';dfill.style.width='0';showReq()}
+function click(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=2200;g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.03);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.035)}catch(e){}}
+let holdT=null,lastUp=0,held=false;const dO=$('dOrange');
+function down(e){e.preventDefault();if(!q.length)return;click();dO.classList.add('down');held=false;dfill.style.transition='width 1s linear';dfill.style.width='100%';holdT=setTimeout(()=>{held=true;resolve(true)},1000)}
+function up(){dO.classList.remove('down');if(holdT){clearTimeout(holdT);holdT=null}if(!held){dfill.style.transition='width .2s';dfill.style.width='0';const now=Date.now();if(now-lastUp<350&&q.length){resolve(false);lastUp=0}else lastUp=now}}
+dO.addEventListener('pointerdown',down);dO.addEventListener('pointerup',up);dO.addEventListener('pointerleave',()=>{if(holdT)up()});
+dO.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!holdT)down(e)});dO.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});
+$('dSilver').addEventListener('click',()=>{click();if(q.length){qi=(qi+1)%q.length;showReq()}});
 
 // sky / glow
 const slider=document.getElementById('daySlider'),sun=document.getElementById('sun'),sky=document.getElementById('sky'),skyT=document.getElementById('skyTime'),mb=document.getElementById('miniBar'),mh=document.getElementById('miniHalo'),glowSec=document.getElementById('glow');
@@ -717,12 +678,13 @@ let raf;function animateTo(target){cancelAnimationFrame(raf);const start=+slider
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){slider.value=SR-45;skyUpdate(SR-45);setTimeout(()=>animateTo(SR-4),400);o.disconnect()}}),{threshold:.4}).observe(sky);
 skyUpdate(slider.value);
 
-// buttons
-const pens=[["PEN 1","84%"],["PEN 2","8%"],["PEN 3","empty"],["PEN 4","61%"],["PEN 5","38%"],["PEN 6","47%"],["PENCILS","7"]];let pi=4;
-const mini=document.getElementById('mini'),ml=document.getElementById('miniLbl'),mv=document.getElementById('miniVal');
-function click(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=2200;g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.03);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.035)}catch(e){}}
-document.getElementById('bSilver').addEventListener('click',()=>{click();if(mini.classList.contains('off'))mini.classList.remove('off');pi=(pi+1)%pens.length;ml.textContent=pens[pi][0];mv.textContent=pens[pi][1]});
-document.getElementById('bOrange').addEventListener('click',()=>{click();mini.classList.toggle('off')});
+// programmable buttons
+const modes=[{s:'NEXT',o:'APPROVE',sv:()=>['REQUEST 2 OF 3','npm test'],ov:()=>['APPROVED','✓']},{s:'+5 MIN',o:'START',sv:()=>{fm+=5;return['FOCUS',fm+' min']},ov:()=>['FOCUS',fm+' min ▶']},{s:'CAMERA',o:'MUTE',sv:()=>{cam=!cam;return['CAMERA',cam?'on':'off']},ov:()=>{mu=!mu;return['MIC',mu?'muted':'live']}}];
+let mode=0,fm=25,cam=true,mu=false;const mini=$('mini'),ml=$('miniLbl'),mv=$('miniVal');
+function setv(v){ml.textContent=v[0];mv.textContent=v[1]}
+document.querySelectorAll('#modeChips .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#modeChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');mode=+c.dataset.m;$('sLbl').textContent=modes[mode].s;$('oLbl').textContent=modes[mode].o;setv(['READY',mode===0?'0 waiting':mode===1?fm+' min':'mic live'])}));
+$('bSilver').addEventListener('click',()=>{click();setv(modes[mode].sv())});
+$('bOrange').addEventListener('click',()=>{click();setv(modes[mode].ov())});
 
 // meter
 const left=Math.max(0,300-CONFIG.spotsTaken);document.getElementById('leftCount').textContent=left;
