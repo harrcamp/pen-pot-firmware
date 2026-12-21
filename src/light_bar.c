@@ -38,17 +38,6 @@ void glow_frame(glow_kind_t kind, float p, rgb_t f[LIGHT_BAR_LEDS]) {
     }
 }
 
-void gauge_frame(uint8_t ink, uint8_t level, rgb_t f[LIGHT_BAR_LEDS]) {
-    const rgb_t red = {240, 60, 50}, amber = {250, 170, 40}, green = {80, 220, 140};
-    float fill = ink / 100.0f * LIGHT_BAR_LEDS;
-    for (int i = 0; i < LIGHT_BAR_LEDS; i++) {
-        float h = (float)i / (LIGHT_BAR_LEDS - 1);
-        rgb_t c = h < 0.5f ? mix(red, amber, h * 2) : mix(amber, green, (h - 0.5f) * 2);
-        float on = fill >= i + 1 ? 1.0f : (fill > i ? fill - i : 0.0f);
-        f[i] = scale(c, on * level / 255.0f);
-    }
-}
-
 float minutes_to_next_glow(const sun_times_t *today, const sun_times_t *tomorrow, float now) {
     float starts[4]; int n = 0;
     if (today->has_sunrise) starts[n++] = today->sunrise_utc_min - GLOW_LEAD_MIN;

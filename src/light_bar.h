@@ -1,5 +1,5 @@
-/* The matte light bar beside the screen: an ink gauge after a pen moves, and a
- * slow glow for the 30 minutes before sunrise and before sunset.
+/* The matte light bar beside the screen: approval feedback (request in, hold-to-approve fill,
+ * verdict), and a slow glow for the 30 minutes before sunrise and before sunset.
  * SPDX-License-Identifier: MIT */
 #ifndef PENPOT_LIGHT_BAR_H
 #define PENPOT_LIGHT_BAR_H
@@ -20,9 +20,6 @@ glow_kind_t glow_phase(const sun_times_t *sun, float now_utc_min, float *progres
 
 /* Fill frame[] for a glow at the given progress: brightens slowly, warm palette rising up the bar. */
 void glow_frame(glow_kind_t kind, float progress, rgb_t frame[LIGHT_BAR_LEDS]);
-
-/* Fill frame[] as an ink gauge: lit from the bottom to ink_pct, red at the bottom to green at the top. */
-void gauge_frame(uint8_t ink_pct, uint8_t level, rgb_t frame[LIGHT_BAR_LEDS]);
 
 /* Minutes until the next glow starts, so the device can sleep with one RTC alarm. */
 float minutes_to_next_glow(const sun_times_t *today, const sun_times_t *tomorrow, float now_utc_min);

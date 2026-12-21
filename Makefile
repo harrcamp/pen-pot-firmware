@@ -8,7 +8,7 @@ test: tests/test_sun tests/test_app tests/test_approvals tools/cup_sim
 	python3 bridge/tests/test_bridge.py
 tests/test_sun: tests/test_sun.c src/sun.c src/light_bar.c src/sun.h src/light_bar.h tests/expected_sun.h
 	$(CC) $(CFLAGS) -o $@ tests/test_sun.c src/sun.c src/light_bar.c -lm
-tests/test_app: tests/test_app.c src/app.c src/app.h src/sun.c src/light_bar.c src/hal.h src/pens.h src/ui.h $(CORE)
+tests/test_app: tests/test_app.c src/app.c src/app.h src/sun.c src/light_bar.c src/hal.h src/ui.h $(CORE)
 	$(CC) $(CFLAGS) -o $@ tests/test_app.c src/app.c src/sun.c src/light_bar.c $(CORE) -lm
 tests/test_approvals: tests/test_approvals.c $(CORE) src/buttons.h src/actions.h src/approvals.h src/link.h src/sha256.h
 	$(CC) $(CFLAGS) -o $@ tests/test_approvals.c $(CORE)
